@@ -1,6 +1,6 @@
 {
   "name": "landing-page",
-  "version": "0.0.41",
+  "version": "0.0.42",
   "scripts": {
     "prefetch": "node scripts/fetch-calendar.js",
     "prestart": "node scripts/fetch-calendar.js",
