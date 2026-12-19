@@ -1,19 +1,18 @@
-# LandingPage
+# Landing page
 
-This is my personal landing page, an incredibly small angular SPA. It provides links to stuff I want you to see.
+The source for [codypotter.com](https://codypotter.com/). The site is plain HTML and CSS with Alpine.js for interactivity. Parcel bundles the static assets.
 
-## Development server
+## Local development
 
-Run `npm start` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Use Node.js 20, matching CI:
 
-## Deploy
+```sh
+npm ci
+npm start
+```
 
-The deployment process is automated using GitHub Actions, AWS S3, and CloudFront.
+Open the local URL printed by Parcel. To build the static site into `dist/`, run `npm run build`. Both commands fetch the public GitLab contribution calendar before running Parcel.
 
-### Versioning
+## Deployment
 
-Changes are merged into main via pull requests. A new version tag is created automatically whenever a PR is merged.
-
-### Release/Deploy
-
-Deployment is triggered by creating a Release in GitHub.
+Pushing to `main` creates a version tag. Publishing a GitHub release triggers the deployment workflow, which builds the site and uploads it to S3. CloudFront serves the live site.
